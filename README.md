@@ -1,5 +1,7 @@
 # HR Policy RAG GCP
 
+![HR Policy RAG GCP: from HR queries to trusted answers](assets/cover.png)
+
 A chatbot that answers HR questions — leave, notice period, working from home,
 expenses — by reading my company's policy documents and quoting them, instead
 of guessing. It says "I don't know" when the answer isn't in the documents, and
