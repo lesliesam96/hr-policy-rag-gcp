@@ -89,3 +89,11 @@ gcloud secrets delete streamlit-auth --project=YOUR_PROJECT_ID
 
 Then delete the OAuth client (Console → Google Auth Platform → Clients), the
 bucket, and the Qdrant cluster.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every push and pull request: it checks that
+no secret file or credential pattern is tracked (`scripts/check_no_secrets.sh`),
+that every Python file compiles, runs a lint pass for real errors, and builds the
+Docker image without pushing it. Deployment stays manual (the command above);
+the evaluation and red-team scripts need live keys and are run by hand.

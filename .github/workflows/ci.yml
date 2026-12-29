@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Code checks and secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: No secrets in the repository
+        run: bash scripts/check_no_secrets.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Every Python file compiles
+        run: python -m compileall -q app.py main.py ingest.py evaluate.py demo_reliability.py redteam_test.py hr_assistant
+
+      - name: Lint (real errors only)
+        run: |
+          pip install ruff
+          ruff check --select E9,F63,F7,F82 .
+
+  docker:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image (not pushed anywhere)
+        run: docker build -t hr-policy-rag-gcp:ci .
