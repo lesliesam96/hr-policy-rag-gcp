@@ -1,5 +1,8 @@
 # HR Policy RAG GCP
 
+<a href="https://github.com/lesliesam96"><img src="https://raw.githubusercontent.com/lesliesam96/lesliesam96/8435982063e13874a747ebf7523bd88e718faa98/assets/samanthapeak-banner.png" width="640" alt="SamanthaPeak — Intelligence. Engineered for Trust."></a>
+
+
 ![HR Policy RAG GCP: from HR queries to trusted answers](assets/cover.png)
 
 [![CI](https://github.com/lesliesam96/hr-policy-rag-gcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lesliesam96/hr-policy-rag-gcp/actions/workflows/ci.yml)
